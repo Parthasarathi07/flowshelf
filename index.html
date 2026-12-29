@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowShelf — Practical AI Workflows &amp; Automation</title>
+  <meta name="description" content="A free, community-driven hub for practical AI workflows, automation blueprints, copy-ready prompts, and zero-cost creator tools.">
+  <meta name="theme-color" content="#0F766E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <a href="#feed" class="brand" data-nav="feed">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="7" height="6" rx="1.5"/>
+            <rect x="14" y="4" width="7" height="6" rx="1.5"/>
+            <rect x="8.5" y="14" width="7" height="6" rx="1.5"/>
+            <path d="M10 7h4M12 10v4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="brandName">FlowShelf</strong>
+          <small class="desktop-only">AI Workflows</small>
+        </span>
+      </a>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search workflows, tools, prompts... (Press /)" autocomplete="off">
+      </div>
+
+      <div class="topbar-actions">
+        <span class="mode-pill" id="modePill" title="Running locally with localStorage until Supabase keys are configured in config.js">
+          <span class="dot"></span>
+          <span id="modeLabel">Demo Mode</span>
+        </span>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="newWorkflowBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="desktop-only">Share Workflow</span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="accountBtn">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop" id="sidebarBackdrop"></div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav-group" aria-label="Main navigation">
+        <button type="button" class="nav-item active" data-view="feed">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Workflow Feed</span>
+        </button>
+        <button type="button" class="nav-item" data-view="tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Tools &amp; Affiliates</span>
+        </button>
+        <button type="button" class="nav-item" data-view="saved">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>Saved</span>
+          <span class="nav-badge" id="savedCountBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="revenue">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>$0 Launch Plan</span>
+        </button>
+        <button type="button" class="nav-item" data-view="moderation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Moderation</span>
+          <span class="nav-badge warn" id="flaggedCountBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Topics</div>
+        <div id="categoryList" class="category-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="zero-cost-card">
+          <div class="zero-cost-eyebrow">$0/mo Stack Ready</div>
+          <p>Runs free on Cloudflare Pages + Supabase with commercial use permitted.</p>
+          <button type="button" class="btn btn-sm btn-outline" data-view="revenue">Open Launch Guide</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-col" id="mainContent">
+      <!-- Dynamic view rendered by app.js -->
+    </main>
+
+    <!-- Right Rail -->
+    <aside class="right-rail">
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Community Snapshot</h3>
+          <span class="tiny-pill">Live</span>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Recommended Stack</h3>
+          <span class="tiny-pill subtle">Affiliate-ready</span>
+        </div>
+        <div id="railToolsList" class="rail-tools"></div>
+        <p class="disclosure-text" id="disclosureText"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Top Builders</h3>
+        </div>
+        <div id="buildersList" class="builders-list"></div>
+      </section>
+
+      <section class="panel tip-panel">
+        <h3>Weekly Digest</h3>
+        <p class="muted-sm">Get the top 3 tested automation blueprints every Sunday—zero spam.</p>
+        <form id="newsletterForm" class="inline-form">
+          <input type="email" id="newsletterEmail" placeholder="you@example.com" required>
+          <button type="submit" class="btn btn-sm btn-primary">Join</button>
+        </form>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Workflow Detail Modal -->
+  <div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <div>
+          <div id="detailMetaTop" class="chip-row"></div>
+          <h2 id="detailTitle"></h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="detailModal" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Submit Workflow Modal -->
+  <div class="modal-overlay" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="submitModalTitle">Share an AI Workflow</h2>
+        <button type="button" class="icon-btn" data-close-modal="submitModal" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="submitWorkflowForm" class="modal-body form-stack">
+        <label class="field">
+          <span>Workflow Title *</span>
+          <input type="text" id="wfTitle" required maxlength="120" placeholder="e.g. Auto-summarize support emails into Notion">
+        </label>
+        <label class="field">
+          <span>Short Summary *</span>
+          <textarea id="wfSummary" required rows="2" maxlength="600" placeholder="What problem does it solve and what outcome does it deliver?"></textarea>
+        </label>
+        <div class="form-row-2">
+          <label class="field">
+            <span>Category</span>
+            <select id="wfCategory"></select>
+          </label>
+          <label class="field">
+            <span>Difficulty</span>
+            <select id="wfDifficulty">
+              <option>Beginner</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="field">
+            <span>Time Saved</span>
+            <input type="text" id="wfTimeSaved" value="4 hrs/week" maxlength="30">
+          </label>
+          <label class="field">
+            <span>Access Tier</span>
+            <select id="wfTier">
+              <option value="free">Free (Public)</option>
+              <option value="pro">Pro (Paid Blueprint)</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Tools Used (comma-separated: make, n8n, supabase, cloudflare, zapier, notion, gemini)</span>
+          <input type="text" id="wfTools" placeholder="make, gemini, notion">
+        </label>
+        <label class="field">
+          <span>Steps (one per line) *</span>
+          <textarea id="wfSteps" required rows="4" placeholder="1. Receive webhook from form&#10;2. Score message with AI&#10;3. Save result to database"></textarea>
+        </label>
+        <label class="field">
+          <span>Copyable Prompt or Config Snippet</span>
+          <textarea id="wfPrompt" rows="4" class="mono-input" placeholder="Paste the prompt, JSON schema, or YAML workflow snippet..."></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="submitModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Workflow</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Account / Sign-in Modal -->
+  <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h2 id="authModalTitle">Builder Profile</h2>
+        <button type="button" class="icon-btn" data-close-modal="authModal" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="authModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

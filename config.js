@@ -27,7 +27,7 @@ window.FLOWSHELF_CONFIG = {
 
   // Configurable affiliate destination URLs for the Tools directory
   affiliateLinks: {
-    make: "https://www.make.com/",
+    make: "https://www.make.com/en/register?pc=vipeakin",
     n8n: "https://n8n.io/",
     supabase: "https://supabase.com/",
     cloudflare: "https://www.cloudflare.com/pages/",

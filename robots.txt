@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flowshelf-c7m.pages.dev/sitemap.xml

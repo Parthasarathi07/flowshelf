@@ -1,24 +1,21 @@
 /**
  * FlowShelf configuration (strictly $0/month stack: Cloudflare Pages + Supabase).
  *
- * Out of the box, the app runs in local Demo Mode using localStorage so you can
- * test everything immediately with zero accounts or API keys.
- *
- * To go live with real multi-user accounts and database persistence:
- * 1. Create a free Supabase project at https://supabase.com
- * 2. Run supabase/schema.sql inside Supabase SQL Editor
- * 3. Paste your Project URL and Publishable/Anon Key below (both are public client values)
+ * Connected to your live Supabase project (ap-south-1).
+ * The publishable key below is intentionally public for browser clients;
+ * all write permissions are enforced by Postgres Row Level Security (RLS).
+ * NEVER put your service_role or sb_secret_ key in client code.
  */
 window.FLOWSHELF_CONFIG = {
   brandName: "FlowShelf",
   tagline: "Practical AI Workflows & Automation",
-  siteUrl: "", // e.g. "https://flowshelf.pages.dev"
+  siteUrl: "https://flowshelf-c7m.pages.dev",
 
-  // Leave blank to run in local Demo Mode
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  // Live Supabase project (flowshelf, ap-south-1)
+  supabaseUrl: "https://jhdmcqwmncdihnttgsbh.supabase.co",
+  supabaseAnonKey: "sb_publishable_3p3vewPH9n5ARSUL2Dg6aQ_D6or2npw",
 
-  // Zero-upfront monetization links (leave blank to show setup placeholders)
+  // Zero-upfront monetization links (paste free referral/checkout URLs anytime)
   monetization: {
     tipJarUrl: "", // e.g. "https://ko-fi.com/yourhandle"
     proMembershipUrl: "", // e.g. "https://yourstore.lemonsqueezy.com/checkout/..."

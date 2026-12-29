@@ -383,9 +383,9 @@
     const hero = onlySaved
       ? '<div class="page-head"><h1>Saved Workflows</h1><p>Your bookmarked automation recipes and prompt packs.</p></div>'
       : '<div class="hero-banner"><div><h1>Practical AI Workflows &amp; Automation</h1>' +
-        "<p>Discover tested blueprints, copy-ready prompts, and zero-cost automation stacks backed by a live Supabase database.</p></div>" +
+        "<p>Discover tested automation blueprints, copy-ready prompts, and practical workflows built by solo founders, ops builders, and students.</p></div>" +
         '<div class="hero-cta-group"><button type="button" class="btn btn-primary" id="heroShareBtn">+ Share Workflow</button>' +
-        '<button type="button" class="btn btn-outline" data-view-inline="revenue">$0 Revenue Plan</button></div></div>';
+        '<button type="button" class="btn btn-outline" data-view-inline="tools">Browse Tools</button></div></div>';
     const sortBar =
       '<div class="sort-bar"><div class="tabs">' +
       [["trending","Trending"],["newest","Newest"],["saved","Most Saved"],["free","Free Only"],["pro","Pro Blueprints"]]
@@ -400,22 +400,21 @@
   }
 
   function renderToolsView() {
-    const disclosure = (CFG.monetization && CFG.monetization.disclosureText) || "Some links may be affiliate referrals.";
+    const disclosure = (CFG.monetization && CFG.monetization.disclosureText) || "Affiliate links may earn a commission at no extra cost.";
     const cards = TOOLS.map((tool) => {
       const dest = safeUrl((CFG.affiliateLinks && CFG.affiliateLinks[tool.urlKey]) || "");
       return (
         '<div class="info-card"><div class="chip-row"><span class="chip cat">' + esc(tool.category) +
         '</span><span class="chip free">' + esc(tool.pricing) + "</span></div><h3>" + esc(tool.name) +
-        "</h3><p>" + esc(tool.summary) + '</p><div class="info-card-foot"><small style="color:var(--text-muted)">' +
-        esc(tool.commission) + "</small>" +
+        "</h3><p>" + esc(tool.summary) + '</p><div class="info-card-foot">' +
         (dest ? '<a class="btn btn-sm btn-outline" href="' + esc(dest) + '" target="_blank" rel="noopener noreferrer sponsored">Visit →</a>' : "") +
         "</div></div>"
       );
     }).join("");
     return (
-      '<div class="page-head"><h1>Recommended Tools &amp; Affiliate Hub</h1>' +
-      "<p>Centralize every referral link inside <code>config.js</code> so you earn recurring commissions without adding ads or upfront costs.</p></div>" +
-      '<div class="note-box"><strong>Affiliate disclosure:</strong> ' + esc(disclosure) + "</div>" +
+      '<div class="page-head"><h1>Recommended Tools</h1>' +
+      "<p>Practical automation and hosting tools featured across FlowShelf workflows.</p>" +
+      '<p class="disclosure-text" style="margin-top:8px">' + esc(disclosure) + "</p></div>" +
       '<div class="cards-grid">' + cards + "</div>"
     );
   }

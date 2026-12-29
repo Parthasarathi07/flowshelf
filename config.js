@@ -22,7 +22,7 @@ window.FLOWSHELF_CONFIG = {
     proPriceLabel: "$9/mo",
     marketplaceFeePercent: 10,
     disclosureText:
-      "Some tool links are affiliate referrals. Using them costs you nothing extra and helps keep FlowShelf free."
+      "Affiliate links may earn a commission at no extra cost."
   },
 
   // Configurable affiliate destination URLs for the Tools directory
